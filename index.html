@@ -6,6 +6,11 @@
 <title>AKAD - Coming Soon</title>
 <meta name="description" content="AKAD: monitoring and protection for heavy equipment. Coming soon.">
 <meta name="theme-color" content="#171A1F">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="AKAD - Asset Knowledge And Diagnostics">
+<meta property="og:description" content="Monitoring and protection for heavy equipment. Coming soon.">
+<meta property="og:image" content="img/icon-180.png">
 <link rel="icon" href="img/icon-180.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <style>
@@ -31,13 +36,15 @@ h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
 .card h3{margin:10px 0 6px;font-size:18px}
+.card{transition:border-color .2s,transform .2s}.card:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));transform:translateY(-2px)}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card p{margin:0;color:var(--mute);font-size:15px}
 .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-size:22px}
 footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 [lang=en] [data-ar],[lang=ar] [data-en]{display:none}
 
-.demo{margin-inline-start:auto;text-decoration:none;border-color:var(--acc);color:var(--acc);font-weight:700;white-space:nowrap}
+.demo{margin-inline-start:auto;text-decoration:none;border:0;color:var(--mute);font-size:13px;opacity:.75;white-space:nowrap}.demo:hover{opacity:1;color:var(--ink)}
 .hero{padding:110px 0 90px;text-align:center}
 .hero .lead{margin:0 auto}
 .soon{display:inline-block;margin-top:30px;padding:12px 28px;border-radius:999px;background:var(--acc);color:#171a1f;font-weight:800;font-size:18px}
@@ -50,7 +57,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <path fill-rule="evenodd" d="M760 325h47a73 73 0 0 1 0 146h-47zM796 362h14a36 36 0 0 1 0 72h-14z"/></g>
   <g class="k"><path d="M405 325h37v146h-37z"/><path d="M538 325h48l-46 51h-50z"/><path d="M490 420h50l46 51h-48z"/></g>
   <circle class="gap" cx="466" cy="398" r="27"/><circle class="ring" cx="466" cy="398" r="20"/><circle cx="466" cy="398" r="10" fill="currentColor"/></svg>
-  <a class="tb demo" href="demo/"><span data-ar>جرّب الديمو</span><span data-en>Try the demo</span></a>
+  <a class="tb demo" href="demo/"><span data-ar>عرض تجريبي</span><span data-en>Demo</span></a>
   <button class="tb" id="langBtn">English</button>
   <button class="tb" id="themeBtn" aria-label="theme">☀</button>
 </div></header>
@@ -64,10 +71,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <section><div class="wrap">
   <div class="grid">
-    <div class="card"><div class="ic">◉</div><h3><span data-ar>مراقبة لايف</span><span data-en>Live monitoring</span></h3><p><span data-ar>حالة معداتك قدامك في أي وقت.</span><span data-en>See the state of your machines at any time.</span></p></div>
-    <div class="card"><div class="ic">!</div><h3><span data-ar>تنبيهات</span><span data-en>Alerts</span></h3><p><span data-ar>تعرف بالمشكلة بدري قبل ما تكبر.</span><span data-en>Know about a problem early, before it grows.</span></p></div>
-    <div class="card"><div class="ic">🔧</div><h3><span data-ar>صيانة في ميعادها</span><span data-en>Maintenance on time</span></h3><p><span data-ar>مواعيد الصيانة متنظمة ومفيش حاجة بتتنسي.</span><span data-en>Service stays organised and nothing is missed.</span></p></div>
-    <div class="card"><div class="ic">▤</div><h3><span data-ar>تقارير واضحة</span><span data-en>Clear reports</span></h3><p><span data-ar>أرقام شغلك يوم بيوم.</span><span data-en>Your numbers, day by day.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><h3><span data-ar>مراقبة لايف</span><span data-en>Live monitoring</span></h3><p><span data-ar>حالة معداتك قدامك في أي وقت.</span><span data-en>See the state of your machines at any time.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3><span data-ar>تنبيهات</span><span data-en>Alerts</span></h3><p><span data-ar>تعرف بالمشكلة بدري قبل ما تكبر.</span><span data-en>Know about a problem early, before it grows.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div><h3><span data-ar>صيانة في ميعادها</span><span data-en>Maintenance on time</span></h3><p><span data-ar>مواعيد الصيانة متنظمة ومفيش حاجة بتتنسي.</span><span data-en>Service stays organised and nothing is missed.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3><span data-ar>تقارير واضحة</span><span data-en>Clear reports</span></h3><p><span data-ar>أرقام شغلك يوم بيوم.</span><span data-en>Your numbers, day by day.</span></p></div>
   </div>
 </div></section>
 
@@ -76,17 +83,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <span>© <span id="yr"></span> AKAD</span>
 </div></footer>
 
-<script>
-(function(){
-  var h=document.documentElement, L=localStorage;
-  function setLang(l){h.lang=l;h.dir=l=='ar'?'rtl':'ltr';document.getElementById('langBtn').textContent=l=='ar'?'English':'عربي';L.setItem('akad_lang',l)}
-  function setTheme(t){if(t=='light')h.setAttribute('data-theme','light');else h.removeAttribute('data-theme');document.getElementById('themeBtn').textContent=t=='light'?'☾':'☀';L.setItem('akad_theme',t)}
-  setLang(L.getItem('akad_lang')||((navigator.language||'').indexOf('ar')==0?'ar':'ar'));
-  setTheme(L.getItem('akad_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
-  document.getElementById('langBtn').onclick=function(){setLang(h.lang=='ar'?'en':'ar')};
-  document.getElementById('themeBtn').onclick=function(){setTheme(h.getAttribute('data-theme')=='light'?'dark':'light')};
-  document.getElementById('yr').textContent=new Date().getFullYear();
-})();
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>
