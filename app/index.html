@@ -32,16 +32,29 @@
 
   <title>AKAD</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html,body{margin:0;height:100%;background:#171A1F}
+    #akad-loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+      background:#171A1F;color:#E8EAED;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;transition:opacity .4s}
+    #akad-loading img{width:72px;height:72px;border-radius:18px}
+    #akad-loading .bar{width:160px;height:4px;border-radius:2px;background:#2A2F36;overflow:hidden}
+    #akad-loading .bar i{display:block;width:40%;height:100%;background:#F7941D;border-radius:2px;animation:akadbar 1.2s ease-in-out infinite}
+    #akad-loading p{margin:0;font-size:14px;color:#9AA0A6;text-align:center;line-height:1.6}
+    @keyframes akadbar{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="akad-loading">
+    <img src="assets/assets/akad_icon.png" alt="AKAD">
+    <div class="bar"><i></i></div>
+    <p>جاري تحميل أكاد…<br>Loading AKAD…</p>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var l = document.getElementById('akad-loading');
+      if (l) { l.style.opacity = '0'; setTimeout(function () { l.remove(); }, 450); }
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
