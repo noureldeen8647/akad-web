@@ -9,4 +9,8 @@
   document.getElementById('langBtn').onclick=function(){setLang(h.lang=='ar'?'en':'ar')};
   document.getElementById('themeBtn').onclick=function(){setTheme(h.getAttribute('data-theme')=='light'?'dark':'light')};
   document.getElementById('yr').textContent=new Date().getFullYear();
+  // the newest APK straight from the update file the app itself reads
+  fetch('https://api.github.com/repos/noureldeen8647/AKAD-App/releases?per_page=10').then(function(r){return r.json()}).then(function(rs){
+    for(var i=0;i<rs.length;i++){var a=(rs[i].assets||[]).filter(function(x){return /\.apk$/.test(x.name)})[0];if(a){document.getElementById('apk').href=a.browser_download_url;return}}
+  }).catch(function(){});
 })();

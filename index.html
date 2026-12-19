@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AKAD - Coming Soon</title>
-<meta name="description" content="AKAD: monitoring and protection for heavy equipment. Coming soon.">
+<title>AKAD - Asset Knowledge And Diagnostics</title>
+<meta name="description" content="AKAD: live monitoring, alerts and maintenance for crushers, generators, chillers and plant lines.">
 <meta name="theme-color" content="#171A1F">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="AKAD - Asset Knowledge And Diagnostics">
-<meta property="og:description" content="Monitoring and protection for heavy equipment. Coming soon.">
+<meta property="og:description" content="Live monitoring, alerts and maintenance for crushers, generators, chillers and plant lines.">
 <meta property="og:image" content="img/icon-180.png">
 <link rel="icon" href="img/icon-180.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -25,11 +25,22 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 header .wrap{display:flex;align-items:center;gap:14px;height:62px}
 .logo{height:26px;color:var(--ink)}
 .logo .k{fill:var(--acc)} .logo .gap{fill:var(--bg)} .logo .ring{fill:none;stroke:var(--ink);stroke-width:6}
+nav{display:flex;gap:18px;margin-inline-start:auto;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)} nav a:hover{color:var(--ink)}
 .tb{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:14px}
 .hero{padding:72px 0 56px;background:radial-gradient(900px 420px at 50% -10%,color-mix(in srgb,var(--acc) 30%,transparent),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .eyebrow{color:var(--acc);font-weight:700;letter-spacing:.04em}[dir=rtl] .eyebrow{text-align:right!important}
 h1{font-size:clamp(30px,5vw,50px);line-height:1.2;margin:8px 0 16px}
 .lead{color:var(--mute);font-size:18px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line)}
+.btn.main{background:var(--acc);color:#171a1f;border-color:var(--acc)}
+.btn.main:hover{filter:brightness(1.07)}
+.phones{display:flex;justify-content:center;gap:14px}
+.phone{width:200px;border-radius:28px;border:6px solid #0d0f12;box-shadow:0 20px 50px #0008;overflow:hidden;background:#000}
+.phone img{display:block;width:100%}
+.phone.b{transform:translateY(34px)}
 section{padding:64px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}
 .sub{color:var(--mute);margin:0 0 30px;max-width:720px}
@@ -37,17 +48,50 @@ h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
 .card h3{margin:10px 0 6px;font-size:18px}
 .card{transition:border-color .2s,transform .2s}.card:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));transform:translateY(-2px)}
-.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic svg,.big svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.big{width:56px;height:56px;margin:0 auto;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}.big svg{width:30px;height:30px}
+.kicker{color:var(--acc);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
 .card p{margin:0;color:var(--mute);font-size:15px}
 .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-size:22px}
-footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-[lang=en] [data-ar],[lang=ar] [data-en]{display:none}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;inset-inline-start:18px;background:var(--acc);color:#171a1f;font-weight:800;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.step h3{margin:6px 0 4px;font-size:17px}.step p{margin:0;color:var(--mute);font-size:14.5px}
+.kit{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.kit .box{width:100%;max-width:420px;margin:0 auto;display:block;filter:drop-shadow(0 18px 30px #0007)}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding:7px 0;border-bottom:1px dashed var(--line)}
+ul.ticks li::before{content:"✓";color:var(--ok);font-weight:800;margin-inline-end:10px}
+.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.eq .card{text-align:center}
 
-.demo{margin-inline-start:auto;text-decoration:none;border:0;color:var(--mute);font-size:13px;opacity:.75;white-space:nowrap}.demo:hover{opacity:1;color:var(--ink)}
-.hero{padding:110px 0 90px;text-align:center}
-.hero .lead{margin:0 auto}
-.soon{display:inline-block;margin-top:30px;padding:12px 28px;border-radius:999px;background:var(--acc);color:#171a1f;font-weight:800;font-size:18px}
+.shots{display:flex;gap:18px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:0 0 230px;scroll-snap-align:start}
+.shots img{width:100%;border-radius:22px;border:5px solid #0d0f12}
+.shots figcaption{text-align:center;color:var(--mute);font-size:14px;margin-top:8px}
+.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.get .card h3{display:flex;align-items:center;gap:8px}
+.get ol{margin:8px 0 14px;padding-inline-start:20px;color:var(--mute);font-size:15px}
+footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer a{text-decoration:none;color:var(--mute)}footer a:hover{color:var(--ink)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lt{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 22px;position:relative;overflow:hidden}
+.lt .ch{font-size:64px;font-weight:900;line-height:1;color:var(--acc);font-family:"Segoe UI",Arial,sans-serif}
+.lt .wd{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink);margin:6px 0 2px;text-align:start}
+[dir=rtl] .lt .wd{text-align:right}
+.lt h3{margin:4px 0 8px;font-size:16px;color:var(--mute);font-weight:700}
+.lt p{margin:0;color:var(--mute);font-size:14.5px}
+.lt::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.stat{border-inline-start:3px solid var(--acc);padding:4px 14px}.stat b{display:block;font-size:22px}.stat span{color:var(--mute);font-size:14px}
+.end{text-align:center;padding:80px 0;background:radial-gradient(700px 300px at 50% 120%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%)}
+.end .cta{justify-content:center}
+.qdemo{display:block;margin-top:16px;color:var(--mute);font-size:13px;opacity:.8}
+@media (max-width:860px){.letters,.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.letters{grid-template-columns:1fr}}
+[lang=en] [data-ar],[lang=ar] [data-en]{display:none}
+@media (max-width:860px){.hero .wrap,.kit{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}nav{display:none}.phone{width:44vw;max-width:200px}}
 </style>
 </head>
 <body>
@@ -57,29 +101,180 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <path fill-rule="evenodd" d="M760 325h47a73 73 0 0 1 0 146h-47zM796 362h14a36 36 0 0 1 0 72h-14z"/></g>
   <g class="k"><path d="M405 325h37v146h-37z"/><path d="M538 325h48l-46 51h-50z"/><path d="M490 420h50l46 51h-48z"/></g>
   <circle class="gap" cx="466" cy="398" r="27"/><circle class="ring" cx="466" cy="398" r="20"/><circle cx="466" cy="398" r="10" fill="currentColor"/></svg>
-  <a class="tb demo" href="demo/"><span data-ar>عرض تجريبي</span><span data-en>Demo</span></a>
+  <nav>
+    <a href="#meaning"><span data-ar>يعني إيه أكاد</span><span data-en>What AKAD means</span></a>
+    <a href="#features"><span data-ar>المميزات</span><span data-en>Features</span></a>
+    <a href="#how"><span data-ar>البداية</span><span data-en>Getting started</span></a>
+    <a href="#kit"><span data-ar>كيت أكاد</span><span data-en>AKAD Kit</span></a>
+    <a href="#get"><span data-ar>حمّل التطبيق</span><span data-en>Get the app</span></a>
+  </nav>
   <button class="tb" id="langBtn">English</button>
   <button class="tb" id="themeBtn" aria-label="theme">☀</button>
 </div></header>
 
 <div class="hero"><div class="wrap">
-  <div class="eyebrow" dir="ltr" style="text-align:center!important">MONITOR. PROTECT.</div>
-  <h1><span data-ar>معداتك قدامك لايف، من أي مكان</span><span data-en>Your machines, live, from anywhere</span></h1>
-  <p class="lead"><span data-ar>أكاد بيراقب المعدات الثقيلة ويحميها، وبيوصّلك اللي يهمك على الموبايل.</span><span data-en>AKAD monitors and protects heavy equipment, and brings what matters to your phone.</span></p>
-  <div class="soon"><span data-ar>قريبًا</span><span data-en>Coming soon</span></div>
+  <div>
+    <div class="eyebrow" dir="ltr" style="text-align:start">ASSET KNOWLEDGE AND DIAGNOSTICS</div>
+    <h1><span data-ar>معداتك قدامك لايف، من أي مكان</span><span data-en>Your machines, live, from anywhere</span></h1>
+    <p class="lead"><span data-ar>أكاد بيراقب الكسارات والمولدات والشيلرات وخطوط الإنتاج لحظة بلحظة: الإنتاج، ساعات التشغيل، الأعطال قبل ما تكبر، والصيانة في ميعادها، على الموبايل.</span><span data-en>AKAD watches crushers, generators, chillers and plant lines second by second: production, running hours, faults before they grow, and maintenance on time, on your phone.</span></p>
+    <div class="cta">
+      <a class="btn main" href="app/"><span data-ar>افتح التطبيق</span><span data-en>Open the app</span> ↗</a>
+      <a class="btn" href="#get"><span data-ar>حمّل لأندرويد / آيفون</span><span data-en>Android / iPhone</span></a>
+    </div>
+    <a class="qdemo" href="demo/"><span data-ar>أو شوف عرض تجريبي ببيانات تجريبية</span><span data-en>or look at a demo with sample data</span></a>
+    <div class="stats">
+      <div class="stat"><b>24/7</b><span data-ar>مراقبة لحظية</span><span data-en>live monitoring</span></div>
+      <div class="stat"><b>0</b><span data-ar>تغيير في كنترول الماكينة</span><span data-en>changes to the controller</span></div>
+      <div class="stat"><b>4</b><span data-ar>أنواع معدات</span><span data-en>machine types</span></div>
+      <div class="stat"><b>PIN</b><span data-ar>لكل أمر تحكم</span><span data-en>on every command</span></div>
+    </div>
+  </div>
+  <div class="phones">
+    <div class="phone"><img src="img/app-production.webp" alt="AKAD production screen"></div>
+    <div class="phone b"><img src="img/app-equipment.webp" alt="AKAD equipment screen"></div>
+  </div>
 </div></div>
 
-<section><div class="wrap">
+<section id="meaning"><div class="wrap">
+  <div class="kicker"><span data-ar>الاسم هو الفكرة</span><span data-en>The name is the idea</span></div>
+  <h2><span data-ar>يعني إيه AKAD؟</span><span data-en>What does AKAD stand for?</span></h2>
+  <p class="sub"><span data-ar>كل حرف في الاسم بيقول جزء من اللي بنعمله لمعداتك.</span><span data-en>Each letter of the name is one part of what we do for your machines.</span></p>
+  <div class="letters">
+    <div class="lt"><div class="ch">A</div><div class="wd" dir="ltr">Asset</div><h3><span data-ar>الأصل: معداتك</span><span data-en>Your equipment</span></h3>
+      <p><span data-ar>الكسارات والمولدات والشيلرات وخطوط الإنتاج هي رأس مال شغلك. كل ماكينة عندنا ليها ملف: موديلها، ومكانها، وساعات تشغيلها، وتاريخ صيانتها.</span><span data-en>Crushers, generators, chillers and plant lines are the capital of your business. Every machine has its own record: model, site, running hours and service history.</span></p></div>
+    <div class="lt"><div class="ch">K</div><div class="wd" dir="ltr">Knowledge</div><h3><span data-ar>المعرفة: حالتها لحظة بلحظة</span><span data-en>Its state, second by second</span></h3>
+      <p><span data-ar>شغالة ولا واقفة، والحرارة والضغط، والإنتاج والوقود. أرقام حقيقية من الماكينة نفسها، قدامك على الموبايل من أي مكان.</span><span data-en>Running or stopped, temperatures and pressures, output and fuel. Real figures from the machine itself, on your phone from anywhere.</span></p></div>
+    <div class="lt"><div class="ch">A</div><div class="wd" dir="ltr">And</div><h3><span data-ar>والربط: من الرقم للقرار</span><span data-en>From the figure to the decision</span></h3>
+      <p><span data-ar>المعرفة لوحدها مش كفاية. أكاد بيربط اللي بيحصل في الماكينة باللي لازم يتعمل، والمالك والمهندس والفني كلهم شايفين نفس الصورة.</span><span data-en>Knowing is not enough. AKAD links what happens on the machine to what needs doing, with the owner, the engineer and the technician all seeing the same picture.</span></p></div>
+    <div class="lt"><div class="ch">D</div><div class="wd" dir="ltr">Diagnostics</div><h3><span data-ar>التشخيص: قبل ما العطل يكبر</span><span data-en>Before a fault grows</span></h3>
+      <p><span data-ar>تنبيه أول ما رقم يخرج عن حدوده، وخطوات الحل قدام الفني، وسجل بيقولك العطل اتكرر فين وإمتى، علشان الوقفة تبقى أقصر.</span><span data-en>An alert as soon as a figure leaves its limits, the fix steps in front of the technician, and a record of where and when a fault repeats, so stops are shorter.</span></p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2><span data-ar>كل اللي محتاجه علشان تدير معداتك</span><span data-en>Everything you need to run your fleet</span></h2>
+  <p class="sub"><span data-ar>من غير ما تغيّر كنترول الماكينة: الكيت بيقرا منها، والتطبيق بيعرض ويحذّر.</span><span data-en>Without changing the machine's controller: the kit reads it, the app shows and warns.</span></p>
   <div class="grid">
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><h3><span data-ar>مراقبة لايف</span><span data-en>Live monitoring</span></h3><p><span data-ar>حالة معداتك قدامك في أي وقت.</span><span data-en>See the state of your machines at any time.</span></p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3><span data-ar>تنبيهات</span><span data-en>Alerts</span></h3><p><span data-ar>تعرف بالمشكلة بدري قبل ما تكبر.</span><span data-en>Know about a problem early, before it grows.</span></p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div><h3><span data-ar>صيانة في ميعادها</span><span data-en>Maintenance on time</span></h3><p><span data-ar>مواعيد الصيانة متنظمة ومفيش حاجة بتتنسي.</span><span data-en>Service stays organised and nothing is missed.</span></p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3><span data-ar>تقارير واضحة</span><span data-en>Clear reports</span></h3><p><span data-ar>أرقام شغلك يوم بيوم.</span><span data-en>Your numbers, day by day.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><h3><span data-ar>مراقبة لايف</span><span data-en>Live monitoring</span></h3><p><span data-ar>شغالة ولا واقفة، الحمل، الجهد والتيار، الحرارات والضغوط، كل ثانيتين وانت فاتح الماكينة.</span><span data-en>Running or stopped, load, voltage and current, temperatures and pressures, every 2 s while you watch a machine.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3><span data-ar>تنبيهات الأعطال</span><span data-en>Fault alerts</span></h3><p><span data-ar>عطل في جزء (الفيدر فصل، سير واقف، روتر مزنوق) بيوصلك فورًا، ومنه تعمل أمر شغل.</span><span data-en>A part fault (feeder tripped, conveyor stopped, rotor jammed) reaches you at once; make a work order from it.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 7.5a8 8 0 1 0 11.4 0"/></svg></div><h3><span data-ar>تحكم آمن</span><span data-en>Safe control</span></h3><p><span data-ar>تشغيل وإيقاف وتغيير درجة الضبط من الموبايل بـ PIN للماكينة، والإيقاف دايمًا متاح.</span><span data-en>Start, stop and setpoints from the phone with the machine PIN; stop always works.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div><h3><span data-ar>الصيانة بالساعات</span><span data-en>Maintenance by hours</span></h3><p><span data-ar>مواعيد الصيانة من ساعات التشغيل الحقيقية، وطلبات قطع الغيار توصل للمشتريات.</span><span data-en>Service due from real running hours; spare-part requests go straight to purchasing.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3><span data-ar>تقارير الإنتاج</span><span data-en>Production reports</span></h3><p><span data-ar>الأطنان والساعات والطاقة يوم بيوم، ونسبة الشغل الفعلي، وتقارير Excel.</span><span data-en>Tonnes, hours and energy day by day, real utilisation, Excel reports.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3><span data-ar>آمن ومتشفّر</span><span data-en>Secure</span></h3><p><span data-ar>كل شركة شايفة معداتها بس، والأوامر محمية برقم سري لكل ماكينة، والتحديثات موقّعة.</span><span data-en>Each company sees only its machines; commands protected by a PIN per machine; signed updates.</span></p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="kicker"><span data-ar>البداية معانا</span><span data-en>Getting started</span></div>
+  <h2><span data-ar>من أول زيارة لحد ما تتابع من موبايلك</span><span data-en>From the first visit to your phone</span></h2>
+  <p class="sub"><span data-ar>فريقنا بيعمل كل حاجة في الموقع، وانت بتستلم النظام شغال.</span><span data-en>Our team does the site work; you receive a running system.</span></p>
+  <div class="flow">
+    <div class="step"><h3><span data-ar>معاينة</span><span data-en>Survey</span></h3><p><span data-ar>نزور الموقع ونحدد مع فريقك المعدات وأهم الأعطال اللي عاوز تتابعها.</span><span data-en>We visit the site and agree with your team on the machines and the faults that matter.</span></p></div>
+    <div class="step"><h3><span data-ar>تركيب</span><span data-en>Install</span></h3><p><span data-ar>نركّب كيت أكاد جنب الماكينة من غير ما نغيّر في كنترولها.</span><span data-en>We fit the AKAD Kit next to the machine without changing its controller.</span></p></div>
+    <div class="step"><h3><span data-ar>تشغيل وتدريب</span><span data-en>Commission & train</span></h3><p><span data-ar>نضبط الحدود والتنبيهات، وندرّب كل واحد في الفريق على صلاحياته.</span><span data-en>We set the limits and alerts and train each person on their role.</span></p></div>
+    <div class="step"><h3><span data-ar>متابعة</span><span data-en>Support</span></h3><p><span data-ar>تقارير وتنبيهات كل يوم، وتحديثات وصيانة من غير ما توقف شغلك.</span><span data-en>Daily reports and alerts, updates and support without stopping your work.</span></p></div>
+  </div>
+</div></section>
+
+<section id="kit"><div class="wrap kit">
+  <svg class="box" viewBox="0 0 420 470" role="img" aria-label="AKAD Kit enclosure">
+    <defs>
+      <linearGradient id="bx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4049"/><stop offset="1" stop-color="#23272e"/></linearGradient>
+      <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a515b"/><stop offset="1" stop-color="#2c3138"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3fb950" stop-opacity=".9"/><stop offset="1" stop-color="#3fb950" stop-opacity="0"/></radialGradient>
+    </defs>
+    <!-- cables out of the bottom glands -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M118 352 C118 400 96 420 70 468" stroke="#111" stroke-width="13"/>
+      <path d="M176 352 C176 410 170 430 160 468" stroke="#5b6068" stroke-width="10"/>
+      <path d="M244 352 C244 410 252 432 262 468" stroke="#ff8c42" stroke-width="10"/>
+      <path d="M302 352 C302 400 326 422 352 468" stroke="#1d2a3a" stroke-width="12"/>
+    </g>
+    <!-- glands -->
+    <g fill="#16191d" stroke="#555c66" stroke-width="2">
+      <rect x="104" y="330" width="28" height="26" rx="5"/><rect x="164" y="330" width="24" height="24" rx="5"/>
+      <rect x="232" y="330" width="24" height="24" rx="5"/><rect x="288" y="330" width="28" height="26" rx="5"/>
+    </g>
+    <!-- body and lid -->
+    <rect x="40" y="40" width="340" height="300" rx="26" fill="url(#bx)"/>
+    <rect x="54" y="52" width="312" height="272" rx="20" fill="url(#lid)" stroke="#5e6670" stroke-width="2"/>
+    <g fill="#2a2f36" stroke="#6a727c" stroke-width="2"><circle cx="76" cy="74" r="7"/><circle cx="344" cy="74" r="7"/><circle cx="76" cy="302" r="7"/><circle cx="344" cy="302" r="7"/></g>
+    <!-- OLED window with the AKAD logo -->
+    <rect x="110" y="92" width="200" height="112" rx="10" fill="#07080a" stroke="#6a727c" stroke-width="3"/>
+    <g transform="translate(130 122) scale(.25)">
+      <g fill="#f4f4f1"><path d="M4 151 60 5h16l55 146H88L67 100 46 151z"/><path d="M358 151 414 5h16l55 146h-43l-21-51-21 51z"/><path fill-rule="evenodd" d="M510 5h47a73 73 0 0 1 0 146h-47zM546 42h14a36 36 0 0 1 0 72h-14z"/></g>
+      <g fill="#ff8c42"><path d="M155 5h37v146h-37z"/><path d="M288 5h48l-46 51h-50z"/><path d="M240 100h50l46 51h-48z"/></g>
+      <circle cx="216" cy="78" r="27" fill="#07080a"/><circle cx="216" cy="78" r="20" fill="none" stroke="#f4f4f1" stroke-width="6"/><circle cx="216" cy="78" r="10" fill="#f4f4f1"/>
+    </g>
+    <text x="210" y="190" direction="ltr" unicode-bidi="bidi-override" text-anchor="middle" fill="#a9adb3" font-size="11" font-family="Segoe UI,Arial" letter-spacing="2">MONITOR. PROTECT.</text>
+    <!-- status LED and two buttons -->
+    <circle cx="150" cy="252" r="22" fill="url(#glow)"/><circle cx="150" cy="252" r="8" fill="#3fb950"/>
+    <g><circle cx="230" cy="252" r="17" fill="#16191d" stroke="#6a727c" stroke-width="3"/><circle cx="230" cy="252" r="10" fill="#ff8c42"/></g>
+    <g><circle cx="282" cy="252" r="17" fill="#16191d" stroke="#6a727c" stroke-width="3"/><circle cx="282" cy="252" r="10" fill="#c9ccd1"/></g>
+    <text x="210" y="304" text-anchor="middle" fill="#f4f4f1" font-size="15" font-weight="700" font-family="Segoe UI,Arial" letter-spacing="6">AKAD KIT</text>
+  </svg>
+  <div>
+    <h2><span data-ar>كيت أكاد</span><span data-en>The AKAD Kit</span></h2>
+    <p class="sub"><span data-ar>كنترولر واحد لكل الباكدجات، بيتركب جنب الماكينة في دقايق.</span><span data-en>One controller for every package, fitted next to the machine in minutes.</span></p>
+    <ul class="ticks">
+      <li><span data-ar>علبة مقفولة للموقع، بشاشة ولمبة حالة وزرارين</span><span data-en>A closed site box with a screen, a status light and two buttons</span></li>
+      <li><span data-ar>بيقرا الماكينة نفسها: الحساسات والكنترول والعدادات</span><span data-en>Reads the machine itself: sensors, controller and meters</span></li>
+      <li><span data-ar>مش بيغيّر في كنترول الماكينة ولا بيأثر عليه</span><span data-en>Never changes or disturbs the machine's controller</span></li>
+      <li><span data-ar>بيكمل يقيس ويسجّل لو النت قطع</span><span data-en>Keeps measuring and recording when the internet drops</span></li>
+      <li><span data-ar>بيتظبط من الموبايل، وتحديثاته موقّعة وبتوصل لوحدها</span><span data-en>Set up from the phone, with signed updates that arrive by themselves</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span data-ar>بيشتغل مع</span><span data-en>Works with</span></h2>
+  <p class="sub"><span data-ar>نماذج من شغلنا في المواقع.</span><span data-en>Examples from our sites.</span></p>
+  <div class="eq">
+    <div class="card"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div><h3><span data-ar>الكسارات والغرابيل</span><span data-en>Crushers & screens</span></h3><p>Kleemann MR 130 RH, Fintec 542</p></div>
+    <div class="card"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3><span data-ar>المولدات</span><span data-en>Generators</span></h3><p><span data-ar>الجهد والتيار والكيلووات وساعات التشغيل والأعطال</span><span data-en>Voltage, current, kW, running hours and faults</span></p></div>
+    <div class="card"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></svg></div><h3><span data-ar>الشيلرات</span><span data-en>Chillers</span></h3><p><span data-ar>تشغيل وإيقاف، تبريد وتسخين، الحرارات وأعطال الشاشة</span><span data-en>On/off, cooling/heating, temperatures and display faults</span></p></div>
+    <div class="card"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><h3><span data-ar>خطوط الكسارات الثابتة</span><span data-en>Stationary plant lines</span></h3><p><span data-ar>فكي + كونات، كل موتور وحالته</span><span data-en>Jaw + cones, every motor and its state</span></p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span data-ar>من جوه التطبيق</span><span data-en>Inside the app</span></h2>
+  <p class="sub"><span data-ar>نفس الشاشات على الموبايل والكمبيوتر.</span><span data-en>The same screens on the phone and the computer.</span></p>
+  <div class="shots">
+    <figure><img src="img/app-production.webp" alt=""><figcaption><span data-ar>الإنتاج</span><span data-en>Production</span></figcaption></figure>
+    <figure><img src="img/app-equipment.webp" alt=""><figcaption><span data-ar>المعدات</span><span data-en>Equipment</span></figcaption></figure>
+    <figure><img src="img/app-alerts.webp" alt=""><figcaption><span data-ar>التنبيهات</span><span data-en>Alerts</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="get"><div class="wrap">
+  <h2><span data-ar>حمّل التطبيق</span><span data-en>Get the app</span></h2>
+  <p class="sub"><span data-ar>نفس الحساب على كل الأجهزة.</span><span data-en>The same account on every device.</span></p>
+  <div class="get">
+    <div class="card"><h3>Android</h3>
+      <ol><li><span data-ar>حمّل الملف من الزرار</span><span data-en>Download the file</span></li><li><span data-ar>اسمح بـ "تثبيت تطبيقات غير معروفة"</span><span data-en>Allow "install unknown apps"</span></li><li><span data-ar>التحديثات بتوصل من جوه التطبيق</span><span data-en>Updates come inside the app</span></li></ol>
+      <a class="btn main" id="apk" href="https://github.com/noureldeen8647/AKAD-App/releases/latest" rel="noopener noreferrer"><span data-ar>تحميل لأندرويد</span><span data-en>Download for Android</span></a></div>
+    <div class="card"><h3>iPhone</h3>
+      <ol><li><span data-ar>افتح "افتح التطبيق" من Safari</span><span data-en>Open "Open the app" in Safari</span></li><li><span data-ar>زرار المشاركة ← "إضافة إلى الشاشة الرئيسية"</span><span data-en>Share → "Add to Home Screen"</span></li><li><span data-ar>هيظهر بأيقونة أكاد زي أي تطبيق</span><span data-en>It shows with the AKAD icon like an app</span></li></ol>
+      <a class="btn main" href="app/"><span data-ar>افتح التطبيق</span><span data-en>Open the app</span></a></div>
+    <div class="card"><h3><span data-ar>الكمبيوتر</span><span data-en>Computer</span></h3>
+      <ol><li><span data-ar>افتح التطبيق من أي متصفح</span><span data-en>Open the app in any browser</span></li><li><span data-ar>ادخل بحساب شركتك</span><span data-en>Sign in with your company account</span></li></ol>
+      <a class="btn" href="app/"><span data-ar>افتح في المتصفح</span><span data-en>Open in the browser</span></a></div>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2><span data-ar>معداتك تستاهل تتابعها صح</span><span data-en>Your machines deserve proper monitoring</span></h2>
+  <p class="sub" style="margin:0 auto 26px"><span data-ar>ابدأ بماكينة واحدة، وشوف الفرق في أول أسبوع.</span><span data-en>Start with one machine and see the difference in the first week.</span></p>
+  <div class="cta">
+    <a class="btn main" href="app/"><span data-ar>افتح التطبيق</span><span data-en>Open the app</span> ↗</a>
+    <a class="btn" href="demo/"><span data-ar>عرض تجريبي</span><span data-en>Demo</span></a>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <span>AKAD · Asset Knowledge And Diagnostics</span>
+  <span class="fl"><a href="#features"><span data-ar>المميزات</span><span data-en>Features</span></a> · <a href="#kit"><span data-ar>الكيت</span><span data-en>Kit</span></a> · <a href="#get"><span data-ar>التطبيق</span><span data-en>App</span></a></span>
   <span>© <span id="yr"></span> AKAD</span>
 </div></footer>
 
